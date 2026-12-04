@@ -1,0 +1,115 @@
+@page {
+  margin: 0.6in 0.55in;
+}
+
+body.printable {
+  background: #fff;
+  color: #000;
+  font-size: 11pt;
+  line-height: 1.35;
+}
+
+body.printable .site-nav,
+body.printable .site-footer,
+body.printable .print-hint,
+body.printable .print-button,
+body.printable .back-home,
+body.printable .skip-link {
+  display: none !important;
+}
+
+body.printable .page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.printable h1 {
+  font-size: 20pt;
+  margin: 0 0 8pt;
+}
+
+body.printable h2 {
+  font-size: 14pt;
+  margin: 14pt 0 6pt;
+  padding: 0;
+  page-break-after: avoid;
+}
+
+body.printable h3 {
+  font-size: 12pt;
+  margin: 10pt 0 4pt;
+  page-break-after: avoid;
+}
+
+body.printable h4 {
+  font-size: 11pt;
+  margin: 8pt 0 3pt;
+  page-break-after: avoid;
+}
+
+body.printable p {
+  margin: 0 0 5pt;
+}
+
+body.printable ul,
+body.printable ol {
+  margin: 0 0 6pt;
+  padding-left: 16pt;
+}
+
+body.printable li {
+  margin: 1pt 0;
+}
+
+body.printable table {
+  font-size: 9pt;
+}
+
+body.printable th,
+body.printable td {
+  padding: 3pt 4pt;
+  min-height: 18pt;
+}
+
+body.printable .table-wrap {
+  overflow: visible;
+  border: 1px solid #000;
+  page-break-inside: avoid;
+}
+
+body.printable blockquote {
+  border-left: 2pt solid #000;
+  background: transparent;
+  color: #000;
+  padding: 4pt 8pt;
+  margin: 6pt 0;
+}
+
+body.printable code {
+  background: transparent;
+  border: 1px solid #999;
+}
+
+body.printable .checkbox {
+  color: #000;
+}
+
+body.printable a {
+  color: #000;
+  text-decoration: none;
+}
+
+body.printable .task-list li {
+  margin: 3pt 0;
+}
+
+body.printable hr {
+  border-top: 1px solid #000;
+  margin: 10pt 0;
+}
+
+body.printable .page > h1,
+body.printable .page > h2 {
+  page-break-before: auto;
+}

@@ -1,0 +1,6 @@
+Problem: A volunteer director at a 90-seat church-basement theater is also a full-time nurse, and she loses evenings rebuilding audition forms, rehearsal calendars, program bios, and publicity posts for every show; last season the troupe advertised a musical before the rights request was confirmed.
+Who: Volunteer community-theater directors and stage managers at small, low-budget theaters with no paid administrative staff, especially first-time directors.
+Today: They cope with Google Forms, shared spreadsheets, group texts, Facebook posts, and email threads; the work is duplicated every show, schedule conflicts surface late, rights deadlines get missed, and the same few volunteers burn out.
+Alternatives: On The Stage and Theatre Manager are full box-office/CRM platforms that cost money and assume paid staff; generic AI prompt books teach chatting but not theater workflows, rights verification, printable packets, or protecting a company's creative voice.
+Why this wins: It is a free, local-first, theater-specific manual with copy-ready prompts, printable audition packets and calendars, a rights-verification checklist, and plain-English guardrails that keep AI as a drafting assistant rather than a replacement for the director's judgment.
+VERDICT: BUILD
