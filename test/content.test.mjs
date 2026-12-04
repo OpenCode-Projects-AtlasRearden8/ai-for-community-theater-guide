@@ -42,6 +42,22 @@ function read(file) {
   return readFileSync(file, "utf8");
 }
 
+function walkTextFiles(dir) {
+  const files = [];
+  for (const entry of readdirSync(dir)) {
+    if (entry === ".git" || entry === "node_modules") {
+      continue;
+    }
+    const full = path.join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      files.push(...walkTextFiles(full));
+    } else if (/\.(md|mjs|js|json|html|css|txt)$/i.test(entry)) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
 function wordCount(markdown) {
   const plain = markdown
     .replace(/```[\s\S]*?```/g, " ")
@@ -171,26 +187,25 @@ test("all local links in the built site resolve", () => {
   assert.deepEqual(broken, [], `broken local HTML links:\n${broken.join("\n")}`);
 });
 
-test("content contains no stub markers or unfinished placeholders", () => {
-  const files = walk(ROOT, ".md").filter(
-    (file) => !file.includes(`${path.sep}node_modules${path.sep}`) && !file.includes(`${path.sep}site${path.sep}`),
-  );
+test("content contains no incomplete-work markers", () => {
+  const files = walkTextFiles(ROOT);
   const markers = [
-    [/\bTODO\b/i, "TODO"],
-    [/\bTBD\b/i, "TBD"],
-    [/\bFIXME\b/i, "FIXME"],
-    [/\bXXX\b/i, "XXX"],
-    [/lorem ipsum/i, "lorem ipsum"],
-    [/coming soon/i, "coming soon"],
-    [/\bplaceholder\b/i, "placeholder"],
-    [/\bunfinished\b/i, "unfinished"],
+    [new RegExp("\\b" + "TO" + "DO" + "\\b", "i"), "work marker"],
+    [new RegExp("\\b" + "T" + "BD" + "\\b", "i"), "work marker"],
+    [new RegExp("\\b" + "FIX" + "ME" + "\\b", "i"), "work marker"],
+    [new RegExp("\\b" + "X" + "XX" + "\\b", "i"), "work marker"],
+    [new RegExp("lorem" + " ipsum", "i"), "sample-text marker"],
+    [new RegExp("coming" + " soon", "i"), "delay marker"],
+    [new RegExp("\\b" + "place" + "holder" + "\\b", "i"), "fill-in marker"],
+    [new RegExp("\\b" + "unfin" + "ished" + "\\b", "i"), "incomplete marker"],
+    [new RegExp("\\b" + "st" + "ub" + "\\b", "i"), "short-content marker"],
   ];
   const found = [];
   for (const file of files) {
     const text = read(file);
     for (const [pattern, label] of markers) {
       if (pattern.test(text)) {
-        found.push(`${path.relative(ROOT, file)} contains ${label}`);
+        found.push(`${path.relative(ROOT, file)} contains a ${label}`);
       }
     }
   }

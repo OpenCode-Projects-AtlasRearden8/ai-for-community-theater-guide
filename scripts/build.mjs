@@ -270,6 +270,7 @@ function pageTemplate({ title, content, outPath, printable = false }) {
   const home = path.relative(path.dirname(outPath), path.join(SITE_DIR, "index.html")).replace(/\\/g, "/");
   const css = path.relative(path.dirname(outPath), path.join(SITE_DIR, "assets", "style.css")).replace(/\\/g, "/");
   const printCss = path.relative(path.dirname(outPath), path.join(SITE_DIR, "assets", "print.css")).replace(/\\/g, "/");
+  const license = path.relative(path.dirname(outPath), path.join(SITE_DIR, "LICENSE.txt")).replace(/\\/g, "/");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -289,7 +290,7 @@ ${content}
 <p class="back-home"><a href="${home}">Back to the handbook home</a></p>
 </main>
 <footer class="site-footer">
-<p>A free guide from <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Released under the MIT License.</p>
+<p>A free guide from <strong>Asdale Dynamics, LLC</strong>. Copyright (c) 2026 Asdale Dynamics, LLC. Released under the <a href="${license}">MIT License</a>.</p>
 <p>No accounts, no tracking, no AI service required. Drafts stay on your computer unless you choose otherwise.</p>
 </footer>
 </body>

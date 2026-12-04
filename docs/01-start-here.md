@@ -89,6 +89,32 @@ AI is less reliable for:
 
 The pattern is consistent: AI helps with language and structure. People handle relationships, facts, money, and rights.
 
+## Choosing an AI tool without giving away your data
+
+Start with the task, not the tool. For most of the work in this manual, you need something that can read a short prompt and return a draft. You do not need a subscription, a custom agent, or a connection to your box office.
+
+There are three common setups:
+
+1. **A general chat assistant in a browser.** This is the easiest starting point. Use it for low-risk drafts: a rehearsal reminder, a generic press release skeleton, or three options for a social post. Read the provider's settings and turn off training on your inputs if that option exists. Do not paste personal information.
+2. **A writing tool built into software you already own.** Some word processors and office suites include drafting features. The same rules apply: check the privacy settings, keep personal data out, and review every fact.
+3. **A local model on your own computer.** A local setup keeps the text on your machine, which is attractive for a company that handles sensitive information. It also requires more setup and a capable computer. If you go this route, test it on a low-stakes task first and keep a human review step.
+
+The right choice depends on the company, not on the tool's marketing. Ask:
+
+- Who can see the text I paste?
+- Is the text used to train a model?
+- Where is the data stored?
+- Can I delete it?
+- Does the company have a policy for cast and volunteer information?
+- Is the tool accessible to the volunteers who will actually use it?
+- Can we do this task without AI if the answer is no?
+
+If your company has no policy, write a short one before the season starts. It can say: use AI for drafts only; do not paste names, contact information, medical details, or rights contracts; a named human reviews every public document; and the production folder is the source of truth. Six sentences are enough.
+
+A practical test is to start with a task that has no personal data. Ask for three versions of a generic audition reminder. Compare them. Edit one. If the tool saves time and the result sounds like your company, use it for more. If it produces generic copy or makes you nervous about privacy, stop. You are not required to use AI to run a good production.
+
+The same principle applies to cost. A free tool that fits the task is better than a paid tool you do not need. A local tool that protects privacy is better than a cloud tool you do not trust. The goal is a calmer season, not a longer list of subscriptions.
+
 ## Privacy and consent rules
 
 Community theater collects personal information: phone numbers, email addresses, accessibility needs, conflicts, emergency contacts, and sometimes health details. Treat that information the way you would want your own information treated.

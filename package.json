@@ -19,5 +19,8 @@
     "beginner-guide"
   ],
   "author": "Asdale Dynamics, LLC",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
 }

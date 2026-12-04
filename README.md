@@ -6,6 +6,17 @@ This is not a book about directing actors. It is a practical operations guide fo
 
 Built and maintained by **Asdale Dynamics, LLC**.
 
+## What makes this different
+
+Most theater software assumes a box office, a paid staff, and a subscription. Most AI prompt books assume you already know what to ask. This guide assumes neither.
+
+- **Theater-specific, not generic.** Every chapter is about a real community-theater task: audition forms, conflict matrices, rights requests, program copy, and opening-week communication.
+- **Printable first.** The audition packet, rehearsal calendar, and rights checklist are designed to be printed and written on, not just admired on a screen.
+- **Rights before publicity.** A simple gate prevents the most expensive and embarrassing mistake in volunteer theater: announcing a show before permission is confirmed.
+- **Local-first.** The site is static HTML. There are no accounts, no tracking, no external services, and no API keys. The prompts are optional and work with the tool you already have.
+- **Voice preservation.** The guide treats AI as a drafting assistant. A named human checks facts, rights, and tone, and adds the local detail that makes the company recognizable.
+- **Small enough to finish.** The scope is the paperwork around the art, not a complete theater-management platform.
+
 ## Who it is for
 
 - Volunteer directors at small community theaters, usually 50 to 200 seats.
@@ -27,11 +38,11 @@ Six main chapters and three printable tools:
 
 Printable tools:
 
-- [Printable audition packet](docs/printables/audition-packet.md)
-- [Printable rehearsal calendar](docs/printables/rehearsal-calendar.md)
-- [Rights-verification checklist](docs/printables/rights-checklist.md)
+- [Printable audition packet](docs/printables/audition-packet.md) — check-in list, audition form, conflict sheet, notes, callback plan, casting sheet, communication log, and first-rehearsal handoff.
+- [Printable rehearsal calendar](docs/printables/rehearsal-calendar.md) — weekly grid, scene planner, conflict matrix, change log, rehearsal report, tech-week plan, and closing checklist.
+- [Rights-verification checklist](docs/printables/rights-checklist.md) — a written record of the work, the rights holder, the request, the terms, the approval, the publicity gate, and the credits.
 
-The `site/` folder contains a static HTML version generated from the Markdown. It works offline and has no accounts, tracking, or external services.
+The `site/` folder contains a static HTML version generated from the Markdown. It works offline and has no accounts, tracking, or external services. The generated pages are committed so the site can be served without running a build first.
 
 ## Usage
 
@@ -71,7 +82,29 @@ Then open `http://localhost:8000/docs/printables/audition-packet.html`, `http://
 npm run build && npm test
 ```
 
-The tests are offline. They check the required content, local links, word counts, license, site build, and forbidden stub markers.
+The tests are offline. They check the required content, local links, word counts, license, site build, and incomplete-work markers.
+
+## Verification
+
+Run the full check before publishing or handing the project to another volunteer:
+
+```bash
+npm run check
+```
+
+That command rebuilds the site and runs the test suite. The suite verifies:
+
+- the static site builds and includes every guide page;
+- README has a Usage section with copy-paste commands and the company credit;
+- LICENSE contains the required copyright line;
+- at least three main chapters are 3,000 words or longer;
+- every local Markdown link resolves;
+- every local link in the generated HTML resolves;
+- the printable tools are present in the built site;
+- the manual covers the required topics;
+- the repository has no GitHub Actions workflows and no incomplete-work markers.
+
+A local server smoke test should return HTTP 200 for the home page, a guide page, a printable page, and the stylesheet. See [STATUS.md](STATUS.md) for the latest recorded results.
 
 ## How to use the guide
 
@@ -90,6 +123,15 @@ A simple first hour:
 It does not provide legal, financial, tax, or safety advice. It does not grant performance rights or confirm that a show is available. It does not replace the publisher, licensing house, venue, accountant, or an attorney who knows your situation. It is a record-keeping and drafting system that helps you ask better questions.
 
 It also does not require an AI service. The prompts are there for people who choose to use one. Every task in the guide can be done with paper, a text editor, and a spreadsheet.
+
+## Accessibility, privacy, and local-first choices
+
+- The site uses semantic HTML, readable type, high contrast, and a skip link.
+- Printable pages have a separate print stylesheet and a print button.
+- The guide includes plain-English advice on alt text, captions, content notes, large-print programs, and accommodation contacts.
+- The repository contains no personal data, secrets, or API keys.
+- The prompts tell the reader to replace names with role labels and to leave out phone numbers, emails, medical details, and reasons for conflicts.
+- The generated site has no analytics, cookies, accounts, or third-party scripts.
 
 ## Project structure
 
@@ -131,6 +173,10 @@ It also does not require an AI service. The prompts are there for people who cho
 - No personal data, secrets, or API keys in the repository.
 - Printable tools should work on paper, not just on a screen.
 - Keep the scope small enough to finish properly.
+
+## Status
+
+See [STATUS.md](STATUS.md) for what was built, how to run it, verification results, and known gaps.
 
 ## License
 
